@@ -30,17 +30,17 @@ public class threeArtifactAuto_DriveAway extends AutoRobotContainer {
                         new LimelightLockCMD(llSub, driveSub),
 
                         new FlywheelCMD(flywheelSub, llSub, shooterVelocity),
-                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                        new TransferCMD(transferSub, transferMotorPower,
                                 timeOutShooting),
                         new WaitCMD(timeOutbetweenShots),
 
                         new FlywheelCMD(flywheelSub, llSub, shooterVelocity),
-                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                        new TransferCMD(transferSub, transferMotorPower,
                                 timeOutShooting),
                         new WaitCMD(timeOutbetweenShots),
 
                         new FlywheelCMD(flywheelSub, llSub, shooterVelocity),
-                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                        new TransferCMD(transferSub, transferMotorPower,
                                 timeOutShooting),
                         new WaitCMD(timeOutbetweenShots)
                 )

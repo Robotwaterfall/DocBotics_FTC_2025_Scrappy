@@ -38,17 +38,17 @@ public class threeArtifactAuto_FarZoneDiamond extends AutoRobotContainer {
                                 ),
 
                         new FlywheelCMD(flywheelSub, llSub),
-                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                        new TransferCMD(transferSub, transferMotorPower,
                                 timeOutShooting),
                         new WaitCMD(timeOutbetweenShots),
 
                         new FlywheelCMD(flywheelSub, llSub),
-                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                        new TransferCMD(transferSub, transferMotorPower,
                                 timeOutShooting),
                         new WaitCMD(timeOutbetweenShots),
 
                         new FlywheelCMD(flywheelSub, llSub),
-                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                        new TransferCMD(transferSub, transferMotorPower,
                                 timeOutShooting),
                         new WaitCMD(timeOutbetweenShots)
 
