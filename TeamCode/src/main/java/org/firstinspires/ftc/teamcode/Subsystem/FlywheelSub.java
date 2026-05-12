@@ -4,15 +4,14 @@ import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.sun.tools.javac.tree.DCTree;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
-public class flywheelSubsystem extends SubsystemBase {
+public class FlywheelSub extends SubsystemBase {
 
     DcMotorEx flyWheelMotor;
 
-    public flywheelSubsystem(DcMotorEx flyWheelMotor){
+    public FlywheelSub(DcMotorEx flyWheelMotor){
         this.flyWheelMotor = flyWheelMotor;
 
         flyWheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -21,8 +20,6 @@ public class flywheelSubsystem extends SubsystemBase {
     }
 
     public DcMotorEx getFlyWheelMotor(){
-
-
         return flyWheelMotor;
     }
 

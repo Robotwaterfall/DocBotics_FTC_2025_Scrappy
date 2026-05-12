@@ -6,25 +6,24 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-import org.firstinspires.ftc.teamcode.Command.teleOpFlywheelAdjustCommand;
-import org.firstinspires.ftc.teamcode.Command.teleOpFlywheelCommand;
-import org.firstinspires.ftc.teamcode.Subsystem.flywheelSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystem.limelightSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystem.mecanumDriveSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystem.transferSubsystem;
+import org.firstinspires.ftc.teamcode.Command.FlywheelCMD;
+import org.firstinspires.ftc.teamcode.Subsystem.FlywheelSub;
+import org.firstinspires.ftc.teamcode.Subsystem.LimelightSub;
+import org.firstinspires.ftc.teamcode.Subsystem.MecanumDriveSub;
+import org.firstinspires.ftc.teamcode.Subsystem.TransferSub;
 
-public class autoRobotContainer extends CommandOpMode {
+public class AutoRobotContainer extends CommandOpMode {
     public DcMotor frontLeft;
     public DcMotor frontRight;
     public DcMotor backLeft;
     public DcMotor backRight;
-    public mecanumDriveSubsystem driveSub;
-    public limelightSubsystem llSub;
+    public MecanumDriveSub driveSub;
+    public LimelightSub llSub;
 
     public DcMotorEx shooterMotor;
-    public flywheelSubsystem flywheelSub;
+    public FlywheelSub flywheelSub;
     public DcMotor transferMotor;
-    public transferSubsystem transferSub;
+    public TransferSub transferSub;
 
 
 
@@ -61,37 +60,24 @@ public class autoRobotContainer extends CommandOpMode {
 
 
     private void initSubsystems(){
-        driveSub = new mecanumDriveSubsystem(frontLeft, frontRight, backLeft, backRight, hardwareMap);
+        driveSub = new MecanumDriveSub(frontLeft, frontRight, backLeft, backRight, hardwareMap);
 
-        flywheelSub = new flywheelSubsystem(shooterMotor);
+        flywheelSub = new FlywheelSub(shooterMotor);
 
-        transferSub = new transferSubsystem(transferMotor);
+        transferSub = new TransferSub(transferMotor);
 
-        llSub = new limelightSubsystem(hardwareMap);
+        llSub = new LimelightSub(hardwareMap);
 
 
     }
-
-
-
-    public void runLimelightShooter(){
-        schedule(
-                new SequentialCommandGroup(
-                        new teleOpFlywheelAdjustCommand(llSub, flywheelSub)
-                )
-        );
-    }
-
-
 
     public void stopShooter(){
         schedule(
                 new SequentialCommandGroup(
-                        new teleOpFlywheelCommand(flywheelSub, 0)
+                        new FlywheelCMD(flywheelSub, llSub, 0)
                 )
         );
     }
-
 
     public void path(){
 

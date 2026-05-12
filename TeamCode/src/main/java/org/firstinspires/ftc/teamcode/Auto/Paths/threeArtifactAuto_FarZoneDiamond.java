@@ -5,18 +5,19 @@ import static org.firstinspires.ftc.teamcode.Constants.shooterConstants.timeOutS
 import static org.firstinspires.ftc.teamcode.Constants.shooterConstants.timeOutbetweenShots;
 import static org.firstinspires.ftc.teamcode.Constants.transferConstants.transferMotorPower;
 
+import com.arcrobotics.ftclib.command.ParallelDeadlineGroup;
 import com.arcrobotics.ftclib.command.SequentialCommandGroup;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.Auto.MoveRobotEncoderXY_CMD;
-import org.firstinspires.ftc.teamcode.Auto.autoRobotContainer;
-import org.firstinspires.ftc.teamcode.Command.autoLimelightLockCommand;
-import org.firstinspires.ftc.teamcode.Command.teleOpFlywheelCommand;
-import org.firstinspires.ftc.teamcode.Command.teleOpTransferCommand;
-import org.firstinspires.ftc.teamcode.Command.waitCommand;
+import org.firstinspires.ftc.teamcode.Auto.AutoRobotContainer;
+import org.firstinspires.ftc.teamcode.Command.LimelightLockCMD;
+import org.firstinspires.ftc.teamcode.Command.FlywheelCMD;
+import org.firstinspires.ftc.teamcode.Command.TransferCMD;
+import org.firstinspires.ftc.teamcode.Command.WaitCMD;
 
 @Autonomous
-public class threeArtifactAuto_FarZoneDiamond extends autoRobotContainer {
+public class threeArtifactAuto_FarZoneDiamond extends AutoRobotContainer {
 
 
     @Override
@@ -29,24 +30,27 @@ public class threeArtifactAuto_FarZoneDiamond extends autoRobotContainer {
                 new SequentialCommandGroup(
                         new MoveRobotEncoderXY_CMD(3.91,3.91,4,0.35, driveSub),
 
-                        new waitCommand(2.5),
+                        new WaitCMD(2.5),
 
-                        new autoLimelightLockCommand(llSub,driveSub),
+                        new ParallelDeadlineGroup(
+                                new WaitCMD(1.5),
+                                new LimelightLockCMD(llSub,driveSub)
+                                ),
 
-                        new teleOpFlywheelCommand(flywheelSub, farZoneShootingVelocity),
-                        new teleOpTransferCommand(transferSub, llSub, transferMotorPower,
-                                timeOutShooting, true),
-                        new waitCommand(timeOutbetweenShots),
+                        new FlywheelCMD(flywheelSub, llSub),
+                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                                timeOutShooting),
+                        new WaitCMD(timeOutbetweenShots),
 
-                        new teleOpFlywheelCommand(flywheelSub, farZoneShootingVelocity),
-                        new teleOpTransferCommand(transferSub, llSub, transferMotorPower,
-                                timeOutShooting, true),
-                        new waitCommand(timeOutbetweenShots),
+                        new FlywheelCMD(flywheelSub, llSub),
+                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                                timeOutShooting),
+                        new WaitCMD(timeOutbetweenShots),
 
-                        new teleOpFlywheelCommand(flywheelSub, farZoneShootingVelocity),
-                        new teleOpTransferCommand(transferSub, llSub, transferMotorPower,
-                                timeOutShooting, true),
-                        new waitCommand(timeOutbetweenShots)
+                        new FlywheelCMD(flywheelSub, llSub),
+                        new TransferCMD(transferSub, llSub, transferMotorPower,
+                                timeOutShooting),
+                        new WaitCMD(timeOutbetweenShots)
 
 
                 )

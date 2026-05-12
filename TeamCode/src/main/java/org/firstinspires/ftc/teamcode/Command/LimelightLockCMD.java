@@ -6,18 +6,16 @@ import static org.firstinspires.ftc.teamcode.Constants.llLockOnKp;
 import static org.firstinspires.ftc.teamcode.Constants.mecanumConstants.clippedRotLockOnPower;
 
 import com.arcrobotics.ftclib.command.CommandBase;
-import com.qualcomm.robotcore.robocol.Command;
 
-import org.firstinspires.ftc.teamcode.Subsystem.flywheelSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystem.limelightSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystem.mecanumDriveSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystem.LimelightSub;
+import org.firstinspires.ftc.teamcode.Subsystem.MecanumDriveSub;
 
-public class autoLimelightLockCommand extends CommandBase {
-    limelightSubsystem llSub;
-    mecanumDriveSubsystem driveSub;
+public class LimelightLockCMD extends CommandBase {
+    LimelightSub llSub;
+    MecanumDriveSub driveSub;
 
-    public autoLimelightLockCommand(limelightSubsystem llSub,
-                                    mecanumDriveSubsystem driveSub){
+    public LimelightLockCMD(LimelightSub llSub,
+                            MecanumDriveSub driveSub){
         this.llSub = llSub;
         this.driveSub = driveSub;
         addRequirements(driveSub);

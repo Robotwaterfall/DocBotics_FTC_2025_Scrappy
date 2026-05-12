@@ -7,10 +7,10 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Constants;
-import org.firstinspires.ftc.teamcode.Subsystem.mecanumDriveSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystem.MecanumDriveSub;
 
 public class MoveRobotEncoderXY_CMD extends CommandBase {
-    private final mecanumDriveSubsystem m_MecanumDriveSubsystem;
+    private final MecanumDriveSub m_MecanumDriveSub;
 
     private final double m_leftInches;
     private final double m_rightInches;
@@ -27,22 +27,22 @@ public class MoveRobotEncoderXY_CMD extends CommandBase {
                                   double rightInches,
                                   double timeoutS,
                                   double speed,
-                                  mecanumDriveSubsystem driveSubsystem) {
+                                  MecanumDriveSub driveSubsystem) {
         m_leftInches = leftInches;
         m_rightInches = rightInches;
         m_timeoutS = timeoutS;
         m_speed = speed;
 
-        m_MecanumDriveSubsystem = driveSubsystem;
+        m_MecanumDriveSub = driveSubsystem;
     }
 
     @Override
     public void initialize() {
 
-        frontLeft = m_MecanumDriveSubsystem.m_Fl;
-        frontRight = m_MecanumDriveSubsystem.m_Fr;
-        backLeft = m_MecanumDriveSubsystem.m_Rl;
-        backRight = m_MecanumDriveSubsystem.m_Rr;
+        frontLeft = m_MecanumDriveSub.m_Fl;
+        frontRight = m_MecanumDriveSub.m_Fr;
+        backLeft = m_MecanumDriveSub.m_Rl;
+        backRight = m_MecanumDriveSub.m_Rr;
 
         int newFrontLeftTarget;
         int newFrontRightTarget;

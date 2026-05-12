@@ -6,26 +6,25 @@ import static org.firstinspires.ftc.teamcode.Constants.mecanumConstants.clippedR
 
 import com.arcrobotics.ftclib.command.CommandBase;
 
-import org.firstinspires.ftc.teamcode.Constants;
-import org.firstinspires.ftc.teamcode.Subsystem.limelightSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystem.mecanumDriveSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystem.LimelightSub;
+import org.firstinspires.ftc.teamcode.Subsystem.MecanumDriveSub;
 
 import java.util.function.Supplier;
 
-public class teleOpMecanumDriveCommand extends CommandBase {
+public class MecanumDriveCMD extends CommandBase {
 
 
-    private final mecanumDriveSubsystem driveSub;
-    private final limelightSubsystem llSub;
+    private final MecanumDriveSub driveSub;
+    private final LimelightSub llSub;
     private final Supplier<Double> xSupplier;
     private final Supplier<Double> ySupplier;
     private final Supplier<Double> rSupplier;
     private final Supplier<Double> tSupplier;
     private final Supplier<Boolean> resetSupplier;
 
-    public teleOpMecanumDriveCommand(
-            mecanumDriveSubsystem driveSub,
-            limelightSubsystem llSub,
+    public MecanumDriveCMD(
+            MecanumDriveSub driveSub,
+            LimelightSub llSub,
             Supplier<Double> xSupplier,
             Supplier<Double> ySupplier,
             Supplier<Double> rSupplier,

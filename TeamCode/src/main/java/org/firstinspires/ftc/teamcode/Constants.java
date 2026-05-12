@@ -20,7 +20,6 @@ public class Constants {
     @Config
     public static final class shooterConstants{
         public static double shooterVelocity = 15;
-
         public static double farZoneShootingVelocity = 17;
         public static double timeOutShooting = 0.35;
         public static double timeOutbetweenShots = 1.0;
@@ -66,6 +65,10 @@ public class Constants {
 
         }
 
+    }
+
+    public static final class ConversionConstants{
+        public static final double inchesToFeet = 12; //divide
     }
 
     public void periodic(){

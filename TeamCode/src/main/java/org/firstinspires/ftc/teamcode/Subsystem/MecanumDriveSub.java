@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.Subsystem;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
-import com.arcrobotics.ftclib.hardware.motors.Motor;
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -10,12 +9,11 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 
-import org.firstinspires.ftc.robotcore.external.Const;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.Constants;
 
-public class mecanumDriveSubsystem extends SubsystemBase {
+public class MecanumDriveSub extends SubsystemBase {
 
     public final DcMotor m_Fl, m_Fr, m_Rl, m_Rr;
 
@@ -28,7 +26,7 @@ public class mecanumDriveSubsystem extends SubsystemBase {
     public boolean isFieldCentric = Constants.mecanumConstants.isFieldCentric; //true = field-centric, false = robot-centric
     private double strafeCorrection = Constants.mecanumConstants.strafeCorrection;
 
-    public mecanumDriveSubsystem(DcMotor frontLeft, DcMotor frontRight, DcMotor backLeft, DcMotor backRight, HardwareMap hardwareMap) {
+    public MecanumDriveSub(DcMotor frontLeft, DcMotor frontRight, DcMotor backLeft, DcMotor backRight, HardwareMap hardwareMap) {
         m_Fl = frontLeft;
         m_Fr = frontRight;
         m_Rl = backLeft;

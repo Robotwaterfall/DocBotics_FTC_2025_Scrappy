@@ -4,11 +4,11 @@ import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-public class transferSubsystem extends SubsystemBase {
+public class TransferSub extends SubsystemBase {
 
     DcMotor transferMotor;
 
-    public transferSubsystem(DcMotor transferMotor){
+    public TransferSub(DcMotor transferMotor){
         this.transferMotor = transferMotor;
 
         transferMotor.setDirection(DcMotorSimple.Direction.REVERSE);
